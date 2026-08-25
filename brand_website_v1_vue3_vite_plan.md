@@ -724,29 +724,29 @@ dist/
 
 ## Task
 
-- [ ] 建立 Cloudflare 專案
-- [ ] 設定 Build Command：
+- [x] 建立 Cloudflare 專案
+- [x] 設定 Build Command：
 
 ```text
 npm run build
 ```
 
-- [ ] 設定 Build Output：
+- [x] 設定 Build Output：
 
 ```text
 dist
 ```
 
-- [ ] 第一次 Deploy 成功
-- [ ] 取得 Cloudflare 測試網址
-- [ ] 網站可以公開開啟
-- [ ] HTTPS 正常
-- [ ] 首頁正常
-- [ ] About 正常
-- [ ] Products 正常
-- [ ] Product Detail 正常
+- [x] 第一次 Deploy 成功
+- [x] 取得 Cloudflare 測試網址（https://potatomouse.pages.dev）
+- [x] 網站可以公開開啟
+- [x] HTTPS 正常
+- [x] 首頁正常
+- [x] About 正常
+- [x] Products 正常
+- [x] Product Detail 正常
 - [ ] 圖片正常
-- [ ] SPA Route fallback 正常
+- [x] SPA Route fallback 正常
 
 ---
 
@@ -772,13 +772,13 @@ Production
 
 ## Task
 
-- [ ] Cloudflare 連接 GitHub
-- [ ] Production Branch 設為 `main`
-- [ ] Build Command 設定完成
-- [ ] Build Output 設定完成
-- [ ] Push 一次測試 Commit
-- [ ] Cloudflare 自動 Build 成功
-- [ ] Cloudflare 自動 Deploy 成功
+- [x] Cloudflare 連接 GitHub
+- [x] Production Branch 設為 `main`
+- [x] Build Command 設定完成
+- [x] Build Output 設定完成
+- [x] Push 一次測試 Commit
+- [x] Cloudflare 自動 Build 成功
+- [x] Cloudflare 自動 Deploy 成功
 
 ---
 
@@ -1104,16 +1104,19 @@ V1 上線
 - 已建立 `brand-web` Vue 3 + Vite + TypeScript 專案
 - 已安裝 Vue Router 並建立首頁、品牌、商品、商品詳細與 404 路由
 - 已完成首次本機開發伺服器與 production build 驗證
+- 已連接 GitHub 與 Cloudflare Pages 自動部署
+- 已完成首次 production deployment：`https://potatomouse.pages.dev`
+- 已驗證首頁、品牌、商品、動態商品與 SPA fallback 路由
 
 ### In Progress
 
-- Cloudflare CLI 與登入環境確認
+- 正式品牌內容、商品資料與圖片整理
 
 ### Next
 
-- 確認 Wrangler 並登入 Cloudflare CLI
 - 加入正式品牌內容、商品資料與圖片
 - 完成全站 Layout 與 Mobile Navigation
+- 決定並綁定自有網域
 
 ### Blockers
 
