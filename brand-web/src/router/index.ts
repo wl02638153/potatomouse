@@ -5,7 +5,9 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     { path: '/', name: 'home', component: () => import('../views/HomeView.vue'), meta: { title: 'Potato Mouse｜鼠泥寶寶品牌官網', description: '小小的存在，大大的療癒。認識倉鼠角色鼠泥寶寶與可愛治癒的原創商品。' } },
-    { path: '/about', name: 'about', component: () => import('../views/AboutView.vue'), meta: { title: '品牌介紹｜Potato Mouse', description: '鼠泥寶寶以「可愛、治癒、有趣」為品牌核心，了解角色故事、品牌理念與經歷。' } },
+    { path: '/about', name: 'about', component: () => import('../views/AboutView.vue'), meta: { title: '品牌故事｜Potato Mouse', description: '鼠泥寶寶以「可愛、治癒、有趣」為品牌核心，了解角色故事、品牌理念與經歷。' } },
+    { path: '/characters', name: 'characters', component: () => import('../views/CharactersView.vue'), meta: { title: '角色世界｜Potato Mouse', description: '認識樂觀貪吃的倉鼠「鼠泥」：角色特徵、各種模樣與品牌色彩。' } },
+    { path: '/collaborations', name: 'collaborations', component: () => import('../views/CollaborationsView.vue'), meta: { title: '授權合作案例｜Potato Mouse', description: 'LINE 購物、Toyselec 拓伊、宏匯廣場、林市製衣、Smile 拍貼、雨之情等鼠泥寶寶授權合作案例。' } },
     { path: '/products', name: 'products', component: () => import('../views/ProductsView.vue'), meta: { title: '商品一覽｜Potato Mouse', description: '鼠泥寶寶原創商品：零錢包、飲料提袋、磁吸卡夾、髮夾、鍵帽吊飾與絨毛公仔。' } },
     { path: '/products/:slug', name: 'product-detail', component: () => import('../views/ProductDetailView.vue'), meta: { title: '商品資訊｜Potato Mouse' } },
     { path: '/:pathMatch(.*)*', name: 'not-found', component: () => import('../views/NotFoundView.vue'), meta: { title: '找不到頁面｜Potato Mouse' } },

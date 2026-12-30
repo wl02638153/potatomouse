@@ -93,6 +93,6 @@ export const products: Product[] = [
 ]
 
 export const visibleProducts = products.filter((p) => p.visible)
-export const featuredProducts = visibleProducts.filter((p) => p.featured).slice(0, 6)
+export const featuredProducts = visibleProducts.filter((p) => p.featured).slice(0, 4)
 export const findProduct = (slug: string) => visibleProducts.find((p) => p.slug === slug)
 export const formatPrice = (p: number | null) => (p === null ? '價格待補' : `NT$ ${p.toLocaleString('zh-TW')}`)
