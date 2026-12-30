@@ -1095,6 +1095,32 @@ V1 上線
 
 # 32. Progress Log
 
+## 2026-12-30（本機成品，分支 feature/brand-site-v1，未 push、未部署）
+
+### Completed
+
+- 完成 Layout、Header（含手機選單）、Footer 與全站視覺系統（`src/style.css`，純 CSS）
+- 完成首頁、品牌介紹、資料驅動商品列表／詳細頁與友善 404（`src/data/products.ts`、`src/data/site.ts`）
+- 品牌介紹與經歷依「2027 鼠泥寶寶畫博」整理；時間軸已對照 PDF 第 3–4 頁原圖修正年份分組
+- 商品圖取自畫博「原創商品」頁示意照，標示為「示意圖」；名稱、價格、規格、購買連結皆待補
+- 新增 robots.txt、sitemap.xml、Open Graph metadata；沿用既有 `_redirects` SPA fallback
+- `npm run build` 通過；preview 下各路由與靜態檔案 HTTP 200
+
+### 排查紀錄
+
+- 容器內 git 回報 dubious ownership：改用單次 `git -c safe.directory=...`，未改全域設定
+- 容器無 PDF 工具：以暫存目錄的 pdfjs-dist 抽字，並渲染頁面圖片核對版面
+- 無法產生瀏覽器截圖：Chromium 缺系統函式庫且無 root／apt 軟體源，需在可用瀏覽器的環境補截圖與手機版目視 QA
+
+### Still TODO（待補）
+
+- 正式商品名稱、價格、規格、商品攝影與購買連結
+- Instagram／Threads／購物頁正式網址
+- 正式 Open Graph 分享圖（目前暫用吉祥物圖）
+- 桌機與手機實機目視 QA
+
+---
+
 ## 2026-08-25
 
 ### Completed
@@ -1145,6 +1171,7 @@ V1 上線
 |---|---|
 | 2026-08-25 | 建立品牌官網 V1 MVP 簡化版 |
 | 2026-08-25 | 技術架構由 Astro + Vue 3 改為 Vue 3 + Vite + TypeScript |
+| 2026-12-30 | 完成 V1 本機成品：Layout、手機選單、四種頁面、SEO 基礎檔（未部署） |
 
 ---
 

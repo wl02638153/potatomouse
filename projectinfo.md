@@ -111,11 +111,12 @@ npm run preview
 
 ## 尚未完成
 
-- 正式品牌內容與商品資料
-- 正式品牌與商品圖片
-- Mobile Navigation
-- robots.txt 與 sitemap.xml
-- Open Graph metadata 與圖片
+2026-12-30 更新：V1 本機成品已於分支 `feature/brand-site-v1` 完成（未 push、未部署），已加入 Mobile Navigation、robots.txt、sitemap.xml 與 Open Graph metadata。
+
+- 正式商品名稱、價格、規格、商品攝影與購買連結（目前為畫博示意，標示待補）
+- Instagram／Threads／購物頁正式網址
+- 正式 Open Graph 分享圖
+- 桌機與手機目視 QA（容器無法執行瀏覽器）
 - 自有網域購買與綁定
 - 正式 Domain 的 HTTPS 與 redirect 驗證
 - Wrangler CLI 登入確認
