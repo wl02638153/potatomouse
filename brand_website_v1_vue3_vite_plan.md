@@ -1117,7 +1117,8 @@ V1 上線
 - 正式商品名稱、價格、規格、商品攝影與購買連結
 - Instagram／Threads／購物頁正式網址
 - 正式 Open Graph 分享圖（目前暫用吉祥物圖）
-- 桌機與手機實機目視 QA
+- 正式 favicon／品牌標誌（`favicon.svg` 仍是 Vite 範本圖示）
+- 2026-12-30 已用 headless Chromium 檢查桌機 1280 與手機 390 各頁（無橫向捲動、無 console 錯誤、手機選單可開關），仍建議實機 QA
 
 ---
 

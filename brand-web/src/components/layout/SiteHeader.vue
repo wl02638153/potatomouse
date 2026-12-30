@@ -12,7 +12,6 @@ watch(() => route.fullPath, () => (open.value = false))
   <header class="site-header">
     <div class="header-inner">
       <RouterLink class="brand" to="/" aria-label="Potato Mouse 首頁">
-        <img src="/favicon.svg" alt="" width="28" height="28" />
         <span>Potato Mouse</span>
       </RouterLink>
       <button

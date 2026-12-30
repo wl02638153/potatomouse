@@ -116,6 +116,7 @@ npm run preview
 - 正式商品名稱、價格、規格、商品攝影與購買連結（目前為畫博示意，標示待補）
 - Instagram／Threads／購物頁正式網址
 - 正式 Open Graph 分享圖
+- 正式 favicon／品牌標誌（目前 `favicon.svg` 仍是 Vite 範本圖示，Header 已移除）
 - 桌機與手機目視 QA（容器無法執行瀏覽器）
 - 自有網域購買與綁定
 - 正式 Domain 的 HTTPS 與 redirect 驗證
