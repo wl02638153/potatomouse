@@ -21,7 +21,7 @@ export const linkGroups = [
   ] },
   { title: '購買與下載', items: [
     { label: '賣貨便', desc: '7-11 賣貨便購買鼠泥商品', url: 'https://myship.7-11.com.tw/general/detail/GM2210140633022' },
-    { label: '鼠泥寶寶 LINE 貼圖', desc: 'LINE 貼圖商店', url: 'https://store.line.me/emojishop/author/8121433/zh-Hant' },
+    { label: 'LINE貼圖', desc: 'LINE 貼圖商店', url: 'https://store.line.me/emojishop/author/8121433/zh-Hant' },
     { label: '每月桌布', desc: '每月更新的手機／電腦桌布', url: 'https://lin.ee/OyD2q2h' },
     { label: 'ToySelect 聯名 3C 周邊', desc: 'ToySelect 拓伊聯名商品專頁', url: 'https://www.toyselect.me/pages/potatomouse' },
   ] },
