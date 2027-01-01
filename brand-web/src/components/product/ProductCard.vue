@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import type { Product } from '../../types/product'
-import { formatPrice } from '../../data/products'
 import { IS_PREVIEW } from '../../data/site'
+import { ProductPrice } from './commerce'
 
 defineProps<{ product: Product }>()
 </script>
@@ -16,7 +16,7 @@ defineProps<{ product: Product }>()
     <div class="product-meta">
       <span class="muted small">{{ product.category }}</span>
       <h3>{{ product.name }}<small v-if="IS_PREVIEW && product.nameIsTemporary" class="temp-name">（暫名）</small></h3>
-      <p class="price" :class="{ pending: product.price === null }">{{ formatPrice(product.price) }}</p>
+      <component :is="ProductPrice" v-if="ProductPrice" :product="product" />
     </div>
   </RouterLink>
 </template>

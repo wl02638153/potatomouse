@@ -62,7 +62,7 @@ const threads = socialLinks.find((s) => s.label === 'Threads')
     <div class="product-grid">
       <ProductCard v-for="p in featuredProducts" :key="p.slug" :product="p" />
     </div>
-    <PlaceholderNote>部分商品圖為品牌簡報示意（標示「示意圖」者）；價格與購買連結待補。</PlaceholderNote>
+    <PlaceholderNote>部分商品圖為品牌簡報示意（標示「示意圖」者）。</PlaceholderNote>
   </section>
 
   <section class="section">

@@ -4,13 +4,15 @@ import { RouterLink, useRoute } from 'vue-router'
 import PlaceholderNote from '../components/common/PlaceholderNote.vue'
 import ProductCard from '../components/product/ProductCard.vue'
 import NotFoundView from './NotFoundView.vue'
-import { findProduct, formatPrice, relatedProducts } from '../data/products'
+import { findProduct, relatedProducts } from '../data/products'
 import { IS_PREVIEW, socialLinks } from '../data/site'
+import { ProductActions, ProductPrice } from '../components/product/commerce'
 import { setPageMeta } from '../router/meta'
 
 const route = useRoute()
 const product = computed(() => findProduct(String(route.params.slug)))
 const related = computed(() => (product.value ? relatedProducts(product.value.slug) : []))
+const hasSpecs = computed(() => !!product.value?.specs.some((s) => s.value !== null))
 // 詢問入口：優先 Threads，其次 Instagram；皆無網址時顯示「待補」
 const inquiry = computed(() => socialLinks.find((s) => s.url)?.url ?? null)
 
@@ -29,23 +31,16 @@ watchEffect(() => {
         <RouterLink class="text-link" to="/products">← 返回商品一覽</RouterLink>
         <p class="eyebrow">{{ product.category }}</p>
         <h1>{{ product.name }}<small v-if="IS_PREVIEW && product.nameIsTemporary" class="temp-name">（暫名）</small></h1>
-        <p class="price big" :class="{ pending: product.price === null }">{{ formatPrice(product.price) }}</p>
+        <component :is="ProductPrice" v-if="ProductPrice" :product="product" big />
         <p>{{ product.description }}</p>
-        <dl class="specs">
+        <dl v-if="hasSpecs" class="specs">
           <template v-for="s in product.specs" :key="s.label">
             <dt>{{ s.label }}</dt>
             <dd :class="{ pending: s.value === null }">{{ s.value ?? '待補' }}</dd>
           </template>
         </dl>
-        <div class="actions">
-          <a v-if="product.purchaseUrl" class="button button-primary" :href="product.purchaseUrl" target="_blank" rel="noopener noreferrer">立即購買</a>
-          <template v-else>
-            <span class="button disabled" aria-disabled="true">立即購買｜連結待補</span>
-            <a v-if="inquiry" class="button" :href="inquiry" target="_blank" rel="noopener noreferrer">詢問此商品</a>
-            <span v-else class="button disabled" aria-disabled="true">詢問此商品｜連結待補</span>
-          </template>
-        </div>
-        <PlaceholderNote v-if="product.placeholder">圖片為品牌簡報示意，正式商品照、規格與購買連結待補。</PlaceholderNote>
+        <component :is="ProductActions" v-if="ProductActions" :product="product" :inquiry="inquiry" />
+        <PlaceholderNote v-if="product.placeholder">圖片為品牌簡報示意，正式商品照待補。</PlaceholderNote>
       </div>
     </section>
     <section v-if="related.length" class="section">

@@ -42,3 +42,5 @@ export const navItems = [
  * 正式資料到位、準備上線時改為 false 即可一併隱藏。
  */
 export const IS_PREVIEW = true
+/** 是否顯示價格與購買／商品連結（JAC-29：目前純展示）。建置時設 VITE_SHOW_COMMERCE=true 即可還原 */
+export const SHOW_COMMERCE = import.meta.env.VITE_SHOW_COMMERCE === 'true'
