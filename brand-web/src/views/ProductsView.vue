@@ -34,6 +34,6 @@ const shown = computed(() => (active.value ? visibleProducts.filter((p) => p.cat
     <div class="product-grid">
       <ProductCard v-for="p in shown" :key="p.slug" :product="p" />
     </div>
-    <PlaceholderNote>目前為品牌簡報示意商品；正式商品名稱、價格、規格與購買連結待補。</PlaceholderNote>
+    <PlaceholderNote>部分商品圖為品牌簡報示意（標示「示意圖」者）；價格、規格與購買連結待補。</PlaceholderNote>
   </section>
 </template>

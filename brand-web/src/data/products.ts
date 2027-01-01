@@ -42,8 +42,8 @@ export const products: Product[] = [
   },
   {
     slug: 'keycap-charm',
-    name: 'DIY 鍵帽吊飾',
-    nameIsTemporary: true,
+    name: 'DIY鍵帽吊飾',
+    nameIsTemporary: false,
     specs: pendingSpecs(),
     category: '吊飾',
     description: '粉彩色動物造型鍵帽，可自由搭配成專屬吊飾。',
@@ -52,7 +52,7 @@ export const products: Product[] = [
     purchaseUrl: null,
     visible: true,
     featured: true,
-    placeholder: true,
+    placeholder: false,
   },
   {
     slug: 'card-holder',
@@ -361,7 +361,7 @@ export const products: Product[] = [
     nameIsTemporary: false,
     specs: pendingSpecs(),
     category: '吊飾',
-    description: '四款毛絨造型的鼠泥寶寶迷你吊飾。',
+    description: '四款毛絨造型的迷你吊飾。',
     price: null,
     images: [{ src: '/images/products/mini-id-photo-charm.webp', alt: '米白、粉色、灰白貓咪與黃色虎斑造型的四款毛絨迷你吊飾，頂端各有小吊環' }],
     purchaseUrl: null,
