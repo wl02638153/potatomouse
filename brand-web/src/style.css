@@ -247,6 +247,8 @@ blockquote { margin: 20px 0 0; padding: 12px 18px; border-left: 4px solid var(--
 .product-detail h1 .temp-name { display: inline-block; font-size: 1rem; vertical-align: middle; }
 
 .link-group { max-width: 560px; margin: 0 auto 28px; }
+.link-group h2.sub { margin: 32px 0 16px; }
+.link-group:first-child h2.sub { margin-top: 0; }
 .link-list { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .link-card { display: block; height: 100%; padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; color: inherit; text-decoration: none; transition: transform .15s, border-color .15s; }
 .link-card:hover, .link-card:focus-visible { transform: translateY(-2px); border-color: var(--strawberry); }
