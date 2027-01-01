@@ -48,7 +48,7 @@ export const products: Product[] = [
     category: '吊飾',
     description: '粉彩色動物造型鍵帽，可自由搭配成專屬吊飾。',
     price: null,
-    images: [{ src: '/images/products/keycap-charm.webp', alt: '繽紛粉彩色的動物造型鍵帽與星星鑰匙圈' }],
+    images: [{ src: '/images/products/keycap-charm.webp', alt: '四顆粉彩動物圖案鍵帽組成的迷你鍵盤吊飾，附星星造型扣環，周圍散放著更多可替換的鍵帽' }],
     purchaseUrl: null,
     visible: true,
     featured: true,
