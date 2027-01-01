@@ -1,0 +1,67 @@
+# Potato Mouse 官網 CI（JAC-32）
+#
+# 只做檢查，不做部署：
+#   - 觸發：任何 pull_request，以及 push 到 main。
+#   - 部署：由 Cloudflare Pages 的 Git 整合負責（production branch = main，見 projectinfo.md）。
+#     這裡刻意不放 deploy 步驟，避免與 Pages 重複發布。
+#   - 權限：僅 contents: read；不使用任何 secrets。
+#   - 指令完全依 brand-web/package.json 的 scripts 與既有 package-lock.json（npm ci）：
+#       build = "vue-tsc -b && vite build"，已包含型別檢查（typecheck）。
+#       目前沒有 lint／test script；以 --if-present 預留，日後新增 script 時自動納入，不必再改 workflow。
+#   - Node 版本對齊 Cloudflare Pages 首次部署環境（projectinfo.md：Node 22.16.0／npm 10.9.2），
+#     讓「CI 通過」等同「Pages 建置會通過」。若 Pages 的 NODE_VERSION 調整，請同步修改下方 node-version。
+#     已知：部分 @babel/* 8.x 相依宣告 node ^22.18.0 || >=24.11.0，npm ci 會出現 EBADENGINE 警告，
+#     但已實測可在 22.16.0 建置成功；是否升級 Pages 的 Node 版本屬另案決策。
+#   - 必要檢查名稱（若日後啟用 branch protection）：build
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  # 只取消同一個 PR 被新 commit 取代的舊執行；main 的每次 push 都完整跑完。
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: brand-web
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22.16.0 (same as Cloudflare Pages build env)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22.16.0
+          cache: npm
+          cache-dependency-path: brand-web/package-lock.json
+
+      - name: Install dependencies (npm ci, lockfile only)
+        run: npm ci
+
+      - name: Lint (skipped when package.json has no "lint" script)
+        run: npm run lint --if-present
+
+      - name: Typecheck + production build (vue-tsc -b && vite build)
+        run: npm run build
+
+      - name: Test (skipped when package.json has no "test" script)
+        run: npm run test --if-present
+
+      - name: Verify build output (index.html + SPA fallback)
+        run: |
+          test -s dist/index.html
+          test -s dist/_redirects
