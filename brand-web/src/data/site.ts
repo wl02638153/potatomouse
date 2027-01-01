@@ -13,7 +13,6 @@ export const socialLinks: SocialLink[] = [
   { label: 'Threads', url: null },
 ]
 export const THREADS_HANDLE = '_potato_mouse_'
-export const shopLink: SocialLink = { label: '購買頁面', url: null }
 
 export const navItems = [
   { to: '/', label: '首頁' },
