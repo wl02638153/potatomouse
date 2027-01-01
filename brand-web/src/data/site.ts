@@ -9,8 +9,22 @@ export const ENGLISH_TAGLINE =
 // 正式 Instagram／Threads／購物平台網址尚未提供，待補（不自行猜測網址）。
 // Threads 帳號名稱 _potato_mouse_ 取自 2027 畫博第 5 頁截圖，僅作文字顯示。
 export const socialLinks: SocialLink[] = [
-  { label: 'Instagram', url: null },
-  { label: 'Threads', url: null },
+  { label: 'Instagram', url: 'https://www.instagram.com/_potato_mouse_/' },
+  { label: 'Threads', url: 'https://www.threads.com/@_potato_mouse_' },
+]
+
+// 相關連結頁（/links）。網址已移除 Instagram 跳轉包裝與 utm／fbclid 追蹤參數。
+export const linkGroups = [
+  { title: '社群', items: [
+    { label: 'Instagram', desc: '@_potato_mouse_｜鼠泥的日常與新消息', url: 'https://www.instagram.com/_potato_mouse_/' },
+    { label: 'Threads', desc: '@_potato_mouse_｜碎碎念與小更新', url: 'https://www.threads.com/@_potato_mouse_' },
+  ] },
+  { title: '購買與下載', items: [
+    { label: '賣貨便', desc: '7-11 賣貨便購買鼠泥商品', url: 'https://myship.7-11.com.tw/general/detail/GM2210140633022' },
+    { label: '鼠泥寶寶 LINE 貼圖', desc: 'LINE 貼圖商店', url: 'https://store.line.me/emojishop/author/8121433/zh-Hant' },
+    { label: '每月桌布', desc: '每月更新的手機／電腦桌布', url: 'https://lin.ee/OyD2q2h' },
+    { label: 'ToySelect 聯名 3C 周邊', desc: 'ToySelect 拓伊聯名商品專頁', url: 'https://www.toyselect.me/pages/potatomouse' },
+  ] },
 ]
 export const THREADS_HANDLE = '_potato_mouse_'
 
@@ -20,6 +34,7 @@ export const navItems = [
   { to: '/characters', label: '角色世界' },
   { to: '/products', label: '原創商品' },
   { to: '/collaborations', label: '合作案例' },
+  { to: '/links', label: '相關連結' },
 ]
 
 /**
