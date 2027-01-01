@@ -22,3 +22,9 @@ export const navItems = [
   { to: '/products', label: '原創商品' },
   { to: '/collaborations', label: '合作案例' },
 ]
+
+/**
+ * 預覽版旗標：true 時顯示「待補／示意」備註（PlaceholderNote）。
+ * 正式資料到位、準備上線時改為 false 即可一併隱藏。
+ */
+export const IS_PREVIEW = true
