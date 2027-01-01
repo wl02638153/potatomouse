@@ -58,7 +58,7 @@ import { ENGLISH_TAGLINE, THREADS_HANDLE } from '../data/site'
       <figure><img src="/images/story/ibon-spring-couplets.webp" alt="鼠泥寶寶過年春聯與抽拉紅包" width="420" height="560" loading="lazy" /><figcaption>ibon 免費列印：過年春聯、抽拉紅包</figcaption></figure>
       <figure><img src="/images/story/free-wallpaper-burger.webp" alt="貼在漢堡照片上的鼠泥寶寶免費素材" width="420" height="560" loading="lazy" /><figcaption>免費素材下載</figcaption></figure>
     </div>
-    <p class="muted small">Threads 帳號：{{ THREADS_HANDLE }}（取自簡報截圖）。粉絲數等數字隨時間變動，不列為官方資訊。</p>
+    <p class="muted small">Threads 帳號：{{ THREADS_HANDLE }}。粉絲數等數字隨時間變動，不列為官方資訊。</p>
     <PlaceholderNote>正式 Instagram／Threads 連結待品牌方提供。</PlaceholderNote>
   </section>
 

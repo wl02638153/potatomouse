@@ -4,10 +4,11 @@ import ProductCard from '../components/product/ProductCard.vue'
 import PlaceholderNote from '../components/common/PlaceholderNote.vue'
 import StarField from '../components/common/StarField.vue'
 import { featuredProducts } from '../data/products'
-import { characterPoses, collabs, pillars } from '../data/brand'
-import { ENGLISH_TAGLINE, shopLink, socialLinks, TAGLINE, THREADS_HANDLE } from '../data/site'
+import { characterPoses, collabs, pillarsShort } from '../data/brand'
+import { ENGLISH_TAGLINE, socialLinks, TAGLINE, THREADS_HANDLE } from '../data/site'
 
 const instagram = socialLinks.find((s) => s.label === 'Instagram')
+const threads = socialLinks.find((s) => s.label === 'Threads')
 </script>
 
 <template>
@@ -16,9 +17,9 @@ const instagram = socialLinks.find((s) => s.label === 'Instagram')
     <div class="hero-inner">
       <div class="hero-copy">
         <p class="eyebrow">Potato Mouse · 鼠泥寶寶</p>
-        <h1 class="wordmark">Potato Mouse</h1>
+        <h1 class="wordmark">Potato Mouse<span class="sr-only"> 鼠泥寶寶</span></h1>
         <p class="hero-tagline">「{{ TAGLINE }}」</p>
-        <p class="lead">以「可愛、治癒、有趣」為品牌核心的倉鼠角色 IP。鼠泥想成為你忙碌日常裡，可以靠一靠的溫暖肩膀。</p>
+        <p class="lead">以「可愛、治癒、有趣」為品牌核心的倉鼠角色品牌。鼠泥想成為你忙碌日常裡，可以靠一靠的溫暖肩膀。</p>
         <div class="actions">
           <RouterLink class="button button-primary" to="/characters">認識鼠泥</RouterLink>
           <RouterLink class="button" to="/about">品牌故事</RouterLink>
@@ -53,14 +54,15 @@ const instagram = socialLinks.find((s) => s.label === 'Instagram')
     </ul>
   </section>
 
-  <section class="band">
-    <div class="section">
-      <p class="eyebrow">Brand Values</p>
-      <h2>品牌的四個關鍵字</h2>
-      <div class="value-grid">
-        <article v-for="p in pillars" :key="p.title"><h3>{{ p.title }}</h3><p>{{ p.text }}</p></article>
-      </div>
+  <section class="section">
+    <div class="section-head">
+      <div><p class="eyebrow">Original Merchandise</p><h2>原創商品</h2></div>
+      <RouterLink class="text-link" to="/products">看全部 →</RouterLink>
     </div>
+    <div class="product-grid">
+      <ProductCard v-for="p in featuredProducts" :key="p.slug" :product="p" />
+    </div>
+    <PlaceholderNote>商品圖為品牌簡報示意；正式商品名稱、價格與購買連結待補。</PlaceholderNote>
   </section>
 
   <section class="section">
@@ -73,23 +75,23 @@ const instagram = socialLinks.find((s) => s.label === 'Instagram')
     </ul>
   </section>
 
-  <section class="section">
-    <div class="section-head">
-      <div><p class="eyebrow">Original Merchandise</p><h2>原創商品</h2></div>
-      <RouterLink class="text-link" to="/products">看全部 →</RouterLink>
+  <section class="band">
+    <div class="section">
+      <p class="eyebrow">Brand Values</p>
+      <h2>品牌的四個關鍵字</h2>
+      <p class="muted small">完整內容請見<RouterLink class="text-link" to="/about">品牌故事</RouterLink>。</p>
+      <div class="value-grid">
+        <article v-for="p in pillarsShort" :key="p.title"><h3>{{ p.title }}</h3><p>{{ p.text }}</p></article>
+      </div>
     </div>
-    <div class="product-grid">
-      <ProductCard v-for="p in featuredProducts" :key="p.slug" :product="p" />
-    </div>
-    <PlaceholderNote>商品圖為品牌簡報示意；正式商品名稱、價格與購買連結待補。</PlaceholderNote>
   </section>
 
   <section class="section cta">
     <h2>想找到鼠泥？</h2>
-    <p class="muted">Threads：{{ THREADS_HANDLE }}（取自簡報截圖）</p>
+    <p class="muted">追蹤 Threads <strong>@{{ THREADS_HANDLE }}</strong>，第一時間看到鼠泥的新日常。</p>
     <div class="actions center">
-      <a v-if="shopLink.url" class="button button-primary" :href="shopLink.url" target="_blank" rel="noopener noreferrer">前往購買</a>
-      <span v-else class="button disabled" aria-disabled="true">前往購買｜連結待補</span>
+      <a v-if="threads?.url" class="button button-primary" :href="threads.url" target="_blank" rel="noopener noreferrer">追蹤 Threads</a>
+      <span v-else class="button disabled" aria-disabled="true">Threads｜連結待補</span>
       <a v-if="instagram?.url" class="button" :href="instagram.url" target="_blank" rel="noopener noreferrer">追蹤 Instagram</a>
       <span v-else class="button disabled" aria-disabled="true">Instagram｜連結待補</span>
     </div>
