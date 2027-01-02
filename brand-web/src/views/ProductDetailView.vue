@@ -15,7 +15,7 @@ const hasSpecs = computed(() => !!product.value?.specs.some((s) => s.value !== n
 const inquiry = null
 
 watchEffect(() => {
-  if (product.value) setPageMeta(`${product.value.name}｜Potato Mouse 鼠泥寶寶`, `鼠泥寶寶原創商品「${product.value.name}」：${product.value.description}`)
+  if (product.value) setPageMeta(`${product.value.name}｜Potato Mouse 鼠泥寶寶`, `鼠泥寶寶原創商品「${product.value.name}」：${product.value.description}`, true)
   else setPageMeta('找不到商品｜Potato Mouse', '找不到這項商品。', true)
 })
 </script>

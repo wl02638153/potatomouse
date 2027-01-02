@@ -11,6 +11,7 @@ const SITE = 'https://potatomouse.pages.dev'
 const OG_IMAGE = `${SITE}/images/brand/og-cover.png`
 const OG_ALT = '天空藍條紋背景上的 Potato Mouse 鼠泥寶寶字樣與標語「小小的存在，大大的療癒」'
 
+/** noindex=true 輸出 meta robots noindex（找不到頁面、商品詳情頁：商品資料未經品牌方核實前不索引，JAC-42）。 */
 export function setPageMeta(title: string, description: string, noindex = false) {
   document.title = title
   const meta = (name: string, prop = false) => () => {
