@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import PageBanner from '../components/common/PageBanner.vue'
-import { pillars } from '../data/brand'
+import { pillars, timeline } from '../data/brand'
 import { ENGLISH_TAGLINE } from '../data/site'
 </script>
 
@@ -25,6 +25,17 @@ import { ENGLISH_TAGLINE } from '../data/site'
         <article v-for="p in pillars" :key="p.title"><h3>{{ p.title }}</h3><p>{{ p.text }}</p></article>
       </div>
     </div>
+  </section>
+
+  <section class="section">
+    <p class="eyebrow">Artist Career</p>
+    <h2>品牌經歷</h2>
+    <ol class="timeline">
+      <li v-for="t in timeline" :key="t.year">
+        <strong>{{ t.year }}</strong>
+        <img class="timeline-photo" :src="t.photo.src" :alt="t.photo.alt" :width="t.photo.w" :height="t.photo.h" loading="lazy" />
+      </li>
+    </ol>
   </section>
 
   <section class="section cta">

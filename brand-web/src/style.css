@@ -115,6 +115,7 @@ h1 { max-width: 780px; font-size: clamp(2rem, 6vw, 3.6rem); letter-spacing: -.01
 .timeline-body img { border-radius: 16px; border: 1px solid var(--border); }
 .timeline > li::before { content: ""; position: absolute; left: -31px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--brown); border: 3px solid var(--cream); }
 .timeline strong { display: block; margin-bottom: 6px; color: var(--brown); font-size: 1.25rem; }
+.timeline-photo { display: block; width: 100%; max-width: 420px; height: auto; border-radius: 16px; border: 1px solid var(--border); }
 .timeline ul { margin: 0; padding-left: 1.2em; color: var(--muted); }
 
 /* Notes */
