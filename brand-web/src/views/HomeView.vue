@@ -48,7 +48,7 @@ import { ENGLISH_TAGLINE, TAGLINE } from '../data/site'
   <section class="band">
     <div class="section">
       <p class="eyebrow">Brand Values</p>
-      <h2>品牌的兩個關鍵字</h2>
+      <h2>品牌關鍵字</h2>
       <p class="muted small">完整內容請見<RouterLink class="text-link" to="/about">品牌故事</RouterLink>。</p>
       <div class="value-grid">
         <article v-for="p in pillarsShort" :key="p.title"><h3>{{ p.title }}</h3><p>{{ p.text }}</p></article>
