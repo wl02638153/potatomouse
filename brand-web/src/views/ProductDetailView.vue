@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { computed, watchEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import PlaceholderNote from '../components/common/PlaceholderNote.vue'
 import ProductCard from '../components/product/ProductCard.vue'
 import NotFoundView from './NotFoundView.vue'
 import { findProduct, relatedProducts } from '../data/products'
-import { IS_PREVIEW, socialLinks } from '../data/site'
+import { IS_PREVIEW } from '../data/site'
 import { ProductActions, ProductPrice } from '../components/product/commerce'
 import { setPageMeta } from '../router/meta'
 
@@ -13,8 +12,7 @@ const route = useRoute()
 const product = computed(() => findProduct(String(route.params.slug)))
 const related = computed(() => (product.value ? relatedProducts(product.value.slug) : []))
 const hasSpecs = computed(() => !!product.value?.specs.some((s) => s.value !== null))
-// 詢問入口：優先 Threads，其次 Instagram；皆無網址時顯示「待補」
-const inquiry = computed(() => socialLinks.find((s) => s.url)?.url ?? null)
+const inquiry = null
 
 watchEffect(() => {
   if (product.value) setPageMeta(`${product.value.name}｜Potato Mouse 鼠泥寶寶`, `鼠泥寶寶原創商品「${product.value.name}」：${product.value.description}`)
@@ -40,7 +38,6 @@ watchEffect(() => {
           </template>
         </dl>
         <component :is="ProductActions" v-if="ProductActions" :product="product" :inquiry="inquiry" />
-        <PlaceholderNote v-if="product.placeholder">圖片為品牌簡報示意，正式商品照待補。</PlaceholderNote>
       </div>
     </section>
     <section v-if="related.length" class="section">

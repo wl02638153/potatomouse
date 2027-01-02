@@ -1,14 +1,10 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import ProductCard from '../components/product/ProductCard.vue'
-import PlaceholderNote from '../components/common/PlaceholderNote.vue'
 import StarField from '../components/common/StarField.vue'
 import { featuredProducts } from '../data/products'
-import { characterPoses, collabs, pillarsShort } from '../data/brand'
-import { ENGLISH_TAGLINE, socialLinks, TAGLINE, THREADS_HANDLE } from '../data/site'
-
-const instagram = socialLinks.find((s) => s.label === 'Instagram')
-const threads = socialLinks.find((s) => s.label === 'Threads')
+import { pillarsShort } from '../data/brand'
+import { ENGLISH_TAGLINE, TAGLINE } from '../data/site'
 </script>
 
 <template>
@@ -43,36 +39,12 @@ const threads = socialLinks.find((s) => s.label === 'Threads')
 
   <section class="section">
     <div class="section-head">
-      <div><p class="eyebrow">Characters</p><h2>鼠泥的日常</h2></div>
-      <RouterLink class="text-link" to="/characters">角色世界 →</RouterLink>
-    </div>
-    <ul class="pose-strip">
-      <li v-for="p in characterPoses" :key="p.src">
-        <img :src="p.src" :alt="p.alt" :width="p.w" :height="p.h" loading="lazy" />
-        <span>{{ p.caption }}</span>
-      </li>
-    </ul>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
       <div><p class="eyebrow">Original Merchandise</p><h2>原創商品</h2></div>
       <RouterLink class="text-link" to="/products">看全部 →</RouterLink>
     </div>
     <div class="product-grid">
       <ProductCard v-for="p in featuredProducts" :key="p.slug" :product="p" />
     </div>
-    <PlaceholderNote>部分商品圖為品牌簡報示意（標示「示意圖」者）。</PlaceholderNote>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div><p class="eyebrow">Collaborations</p><h2>鼠泥出現在這些地方</h2></div>
-      <RouterLink class="text-link" to="/collaborations">全部合作案例 →</RouterLink>
-    </div>
-    <ul class="collab-chips">
-      <li v-for="c in collabs" :key="c.id"><strong>{{ c.partner }}</strong><span>{{ c.kind }}</span></li>
-    </ul>
   </section>
 
   <section class="band">
@@ -83,17 +55,6 @@ const threads = socialLinks.find((s) => s.label === 'Threads')
       <div class="value-grid">
         <article v-for="p in pillarsShort" :key="p.title"><h3>{{ p.title }}</h3><p>{{ p.text }}</p></article>
       </div>
-    </div>
-  </section>
-
-  <section class="section cta">
-    <h2>想找到鼠泥？</h2>
-    <p class="muted">追蹤 Threads <strong>@{{ THREADS_HANDLE }}</strong>，第一時間看到鼠泥的新日常。</p>
-    <div class="actions center">
-      <a v-if="threads?.url" class="button button-primary" :href="threads.url" target="_blank" rel="noopener noreferrer">追蹤 Threads</a>
-      <span v-else class="button disabled" aria-disabled="true">Threads｜連結待補</span>
-      <a v-if="instagram?.url" class="button" :href="instagram.url" target="_blank" rel="noopener noreferrer">追蹤 Instagram</a>
-      <span v-else class="button disabled" aria-disabled="true">Instagram｜連結待補</span>
     </div>
   </section>
 </template>

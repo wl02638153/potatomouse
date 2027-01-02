@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import PlaceholderNote from '../components/common/PlaceholderNote.vue'
 import PageBanner from '../components/common/PageBanner.vue'
-import { pillars, timeline } from '../data/brand'
-import { ENGLISH_TAGLINE, THREADS_HANDLE } from '../data/site'
+import { pillars } from '../data/brand'
+import { ENGLISH_TAGLINE } from '../data/site'
 </script>
 
 <template>
@@ -26,40 +25,6 @@ import { ENGLISH_TAGLINE, THREADS_HANDLE } from '../data/site'
         <article v-for="p in pillars" :key="p.title"><h3>{{ p.title }}</h3><p>{{ p.text }}</p></article>
       </div>
     </div>
-  </section>
-
-  <section class="section">
-    <p class="eyebrow">Artist Career</p>
-    <h2>品牌經歷</h2>
-    <ol class="timeline">
-      <li v-for="t in timeline" :key="t.year">
-        <strong>{{ t.year }}</strong>
-        <div class="timeline-body">
-          <ul><li v-for="i in t.items" :key="i">{{ i }}</li></ul>
-          <img v-if="t.photo" :src="t.photo.src" :alt="t.photo.alt" :width="t.photo.w" :height="t.photo.h" loading="lazy" />
-        </div>
-      </li>
-    </ol>
-    <PlaceholderNote>品牌經歷整理自「2027 鼠泥寶寶畫博」，正式公開前請品牌方確認內容。</PlaceholderNote>
-  </section>
-
-  <section class="section">
-    <p class="eyebrow">Social Media</p>
-    <h2>社群經營</h2>
-    <p class="lead">利用 Instagram、Threads 等社群媒體與粉絲互動，提高品牌黏性。</p>
-    <div class="social-grid">
-      <ul class="check-list">
-        <li>發布節日相關貼文與每月桌布</li>
-        <li>小動畫／繪畫日常短影音</li>
-        <li>舉辦回饋粉絲抽獎活動</li>
-        <li>ibon 免費列印：過年春聯、抽拉紅包</li>
-        <li>免費素材下載</li>
-      </ul>
-      <figure><img src="/images/story/ibon-spring-couplets.webp" alt="鼠泥寶寶過年春聯與抽拉紅包" width="420" height="560" loading="lazy" /><figcaption>ibon 免費列印：過年春聯、抽拉紅包</figcaption></figure>
-      <figure><img src="/images/story/free-wallpaper-burger.webp" alt="貼在漢堡照片上的鼠泥寶寶免費素材" width="420" height="560" loading="lazy" /><figcaption>免費素材下載</figcaption></figure>
-    </div>
-    <p class="muted small">Threads 帳號：{{ THREADS_HANDLE }}。粉絲數等數字隨時間變動，不列為官方資訊。</p>
-    <PlaceholderNote>正式 Instagram／Threads 連結待品牌方提供。</PlaceholderNote>
   </section>
 
   <section class="section cta">

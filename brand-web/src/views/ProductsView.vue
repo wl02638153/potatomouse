@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import ProductCard from '../components/product/ProductCard.vue'
-import PlaceholderNote from '../components/common/PlaceholderNote.vue'
 import { productCategories, visibleProducts } from '../data/products'
 
 const route = useRoute()
@@ -18,7 +17,7 @@ const shown = computed(() => (active.value ? visibleProducts.filter((p) => p.cat
   <section class="page">
     <p class="eyebrow">Products</p>
     <h1>商品一覽</h1>
-    <p class="lead">鼠泥寶寶的原創商品涵蓋零錢包、飲料提袋、磁吸卡夾、髮夾等日常用品，也會依節日推出限定商品。</p>
+    <p class="lead">鼠泥寶寶的原創商品涵蓋多種日常小物與周邊。</p>
     <nav class="filter-chips" aria-label="商品分類">
       <RouterLink class="chip-link" :class="{ active: !active }" :aria-current="!active ? 'true' : undefined" :to="{ path: '/products' }">全部</RouterLink>
       <RouterLink
@@ -34,6 +33,5 @@ const shown = computed(() => (active.value ? visibleProducts.filter((p) => p.cat
     <div class="product-grid">
       <ProductCard v-for="p in shown" :key="p.slug" :product="p" />
     </div>
-    <PlaceholderNote>部分商品圖為品牌簡報示意（標示「示意圖」者）。</PlaceholderNote>
   </section>
 </template>
