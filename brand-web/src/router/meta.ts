@@ -9,7 +9,7 @@ function upsert(selector: string, create: () => HTMLElement, attr: string, value
 
 const SITE = 'https://potatomouse.pages.dev'
 const OG_IMAGE = `${SITE}/images/brand/og-cover.png`
-const OG_ALT = '戴著睡帽的鼠泥寶寶，天空藍條紋背景與標語「小小的存在，大大的療癒」'
+const OG_ALT = '天空藍條紋背景上的 Potato Mouse 鼠泥寶寶字樣與標語「小小的存在，大大的療癒」'
 
 export function setPageMeta(title: string, description: string, noindex = false) {
   document.title = title

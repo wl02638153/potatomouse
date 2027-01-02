@@ -9,10 +9,8 @@ import { ENGLISH_TAGLINE } from '../data/site'
   <PageBanner eyebrow="Brand Story" title="小小的存在，大大的療癒" lead="鼠泥寶寶以「可愛、治癒、有趣」為品牌核心。" />
 
   <section class="section story">
-    <img src="/images/characters/face-clover.webp" alt="鼠泥寶寶圓圓大臉，抱著四葉草" width="316" height="260" loading="lazy" />
     <div>
-      <p>主角是樂觀貪吃的倉鼠「鼠泥」，想給人類厚實的肩膀與依靠，所以身材圓潤像熊一樣！</p>
-      <p>嘴邊肉像是「無限符號」，擁有無限的能量與溫暖，在忙碌的日常生活中，療癒「泥」的心。</p>
+      <p>鼠泥寶寶以「可愛、治癒、有趣」為品牌核心，在忙碌的日常生活中，療癒「泥」的心。</p>
       <blockquote>{{ ENGLISH_TAGLINE }}</blockquote>
     </div>
   </section>

@@ -77,7 +77,7 @@ h1 { max-width: 780px; font-size: clamp(2rem, 6vw, 3.6rem); letter-spacing: -.01
 .lead { max-width: 680px; margin: 20px 0 0; color: var(--muted); font-size: clamp(1.02rem, 2vw, 1.2rem); line-height: 1.8; }
 
 /* Home */
-.intro { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: clamp(20px, 5vw, 56px); }
+.intro { display: grid; grid-template-columns: 1fr; align-items: center; gap: clamp(20px, 5vw, 56px); }
 .intro h2 { margin-bottom: 16px; }
 .intro-art { width: 100%; max-width: 380px; margin-inline: auto; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
@@ -157,7 +157,7 @@ h1 { max-width: 780px; font-size: clamp(2rem, 6vw, 3.6rem); letter-spacing: -.01
 
 /* ---- Official brand site layer (from 2027 畫博 visuals) ---- */
 .hero { position: relative; overflow: hidden; background: repeating-linear-gradient(90deg, var(--sky) 0 28px, #c4e0f2 28px 56px); }
-.hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: clamp(16px, 4vw, 48px); padding-top: clamp(40px, 7vw, 88px); }
+.hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr; align-items: end; gap: clamp(16px, 4vw, 48px); padding-top: clamp(40px, 7vw, 88px); }
 .hero-copy { padding-bottom: clamp(32px, 6vw, 72px); }
 .wordmark { max-width: none; color: var(--brown); font-size: clamp(2.6rem, 9vw, 5.2rem); letter-spacing: .04em; font-weight: 900; }
 .hero-tagline { margin: 12px 0 0; color: var(--brown); font-size: clamp(1.2rem, 3vw, 1.75rem); font-weight: 800; letter-spacing: .12em; }
@@ -183,7 +183,7 @@ h1 { max-width: 780px; font-size: clamp(2rem, 6vw, 3.6rem); letter-spacing: -.01
 .section-head .eyebrow { margin-bottom: 4px; }
 .section .eyebrow { color: var(--brown); }
 h2.sub { margin-top: 40px; }
-.story { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: clamp(20px, 5vw, 56px); }
+.story { display: grid; grid-template-columns: 1fr; align-items: center; gap: clamp(20px, 5vw, 56px); }
 .story img { width: 100%; max-width: 360px; margin-inline: auto; border-radius: 24px; }
 blockquote { margin: 20px 0 0; padding: 12px 18px; border-left: 4px solid var(--sky); color: var(--muted); font-size: .95rem; background: #fff; border-radius: 0 12px 12px 0; }
 
