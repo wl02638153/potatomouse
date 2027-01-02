@@ -2,18 +2,10 @@
 import { RouterLink } from 'vue-router'
 import PageBanner from '../components/common/PageBanner.vue'
 import { timeline } from '../data/brand'
-import { ENGLISH_TAGLINE } from '../data/site'
 </script>
 
 <template>
-  <PageBanner eyebrow="Brand Story" title="小小的存在，大大的療癒" lead="鼠泥寶寶以「可愛、治癒、有趣」為品牌核心。" />
-
-  <section class="section story">
-    <div>
-      <p>鼠泥寶寶以「可愛、治癒、有趣」為品牌核心，在忙碌的日常生活中，療癒「泥」的心。</p>
-      <blockquote>{{ ENGLISH_TAGLINE }}</blockquote>
-    </div>
-  </section>
+  <PageBanner eyebrow="Brand Story" title="品牌故事" />
 
 
   <section class="section">

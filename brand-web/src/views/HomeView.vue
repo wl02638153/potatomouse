@@ -3,7 +3,6 @@ import { RouterLink } from 'vue-router'
 import ProductCard from '../components/product/ProductCard.vue'
 import StarField from '../components/common/StarField.vue'
 import { featuredProducts } from '../data/products'
-import { ENGLISH_TAGLINE, TAGLINE } from '../data/site'
 </script>
 
 <template>
@@ -13,8 +12,6 @@ import { ENGLISH_TAGLINE, TAGLINE } from '../data/site'
       <div class="hero-copy">
         <p class="eyebrow">Potato Mouse · 鼠泥寶寶</p>
         <h1 class="wordmark">Potato Mouse<span class="sr-only"> 鼠泥寶寶</span></h1>
-        <p class="hero-tagline">「{{ TAGLINE }}」</p>
-        <p class="lead">以「可愛、治癒、有趣」為品牌核心的倉鼠角色品牌。</p>
         <div class="actions">
           <RouterLink class="button button-primary" to="/characters">認識鼠泥</RouterLink>
           <RouterLink class="button" to="/about">品牌故事</RouterLink>
@@ -28,8 +25,6 @@ import { ENGLISH_TAGLINE, TAGLINE } from '../data/site'
     <div>
       <p class="eyebrow">Introduction</p>
       <h2>倉鼠「鼠泥」</h2>
-      <p>鼠泥寶寶以「可愛、治癒、有趣」為品牌核心，在忙碌的日常生活中，療癒「泥」的心。</p>
-      <p class="muted small">{{ ENGLISH_TAGLINE }}</p>
       <RouterLink class="text-link" to="/about">閱讀完整品牌故事 →</RouterLink>
     </div>
   </section>

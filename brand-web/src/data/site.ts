@@ -2,9 +2,7 @@ import type { SocialLink } from '../types/product'
 
 export const SITE_URL = 'https://potatomouse.pages.dev'
 export const SITE_NAME = 'Potato Mouse 鼠泥寶寶'
-export const TAGLINE = '小小的存在，大大的療癒'
-export const ENGLISH_TAGLINE =
-  'Potato Mouse hopes to be a warm, comforting shoulder to lean on, always by your side through the hustle and bustle of everyday life.'
+// JAC-42：品牌標語（中／英）與「可愛、治癒、有趣」品牌核心描述待 Jack／CMO 核准，已隱藏，原文見 commit a395787。
 
 // JAC-38：社群網址、購買／下載外連皆尚未由品牌方核實，公開頁一律不輸出（不猜測網址）。
 // 原資料保留於版本紀錄（commit 129030b），核實後再恢復。
