@@ -3,7 +3,6 @@ import { RouterLink } from 'vue-router'
 import ProductCard from '../components/product/ProductCard.vue'
 import StarField from '../components/common/StarField.vue'
 import { featuredProducts } from '../data/products'
-import { pillarsShort } from '../data/brand'
 import { ENGLISH_TAGLINE, TAGLINE } from '../data/site'
 </script>
 
@@ -45,14 +44,4 @@ import { ENGLISH_TAGLINE, TAGLINE } from '../data/site'
     </div>
   </section>
 
-  <section class="band">
-    <div class="section">
-      <p class="eyebrow">Brand Values</p>
-      <h2>品牌關鍵字</h2>
-      <p class="muted small">完整內容請見<RouterLink class="text-link" to="/about">品牌故事</RouterLink>。</p>
-      <div class="value-grid">
-        <article v-for="p in pillarsShort" :key="p.title"><h3>{{ p.title }}</h3><p>{{ p.text }}</p></article>
-      </div>
-    </div>
-  </section>
 </template>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import PageBanner from '../components/common/PageBanner.vue'
-import { pillars, timeline } from '../data/brand'
+import { timeline } from '../data/brand'
 import { ENGLISH_TAGLINE } from '../data/site'
 </script>
 
@@ -15,15 +15,6 @@ import { ENGLISH_TAGLINE } from '../data/site'
     </div>
   </section>
 
-  <section class="band">
-    <div class="section">
-      <p class="eyebrow">Brand Values</p>
-      <h2>創作理念</h2>
-      <div class="value-grid">
-        <article v-for="p in pillars" :key="p.title"><h3>{{ p.title }}</h3><p>{{ p.text }}</p></article>
-      </div>
-    </div>
-  </section>
 
   <section class="section">
     <p class="eyebrow">Artist Career</p>
