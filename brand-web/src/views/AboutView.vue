@@ -1,7 +1,29 @@
+<script setup lang="ts">
+import { RouterLink } from 'vue-router'
+import PageBanner from '../components/common/PageBanner.vue'
+import { timeline } from '../data/brand'
+</script>
+
 <template>
-  <section class="page">
-    <p class="eyebrow">About</p>
-    <h1>品牌介紹</h1>
-    <p class="lead">這裡將放置 Potato Mouse 的品牌故事、理念與形象圖片。</p>
+  <PageBanner eyebrow="Brand Story" title="品牌故事" />
+
+
+  <section class="section">
+    <p class="eyebrow">Artist Career</p>
+    <h2>品牌經歷</h2>
+    <ol class="timeline">
+      <li v-for="t in timeline" :key="t.year">
+        <strong>{{ t.year }}</strong>
+        <img class="timeline-photo" :src="t.photo.src" :alt="t.photo.alt" :width="t.photo.w" :height="t.photo.h" loading="lazy" />
+      </li>
+    </ol>
+  </section>
+
+  <section class="section cta">
+    <h2>想看看鼠泥的角色與商品嗎？</h2>
+    <div class="actions center">
+      <RouterLink class="button button-primary" to="/characters">角色世界</RouterLink>
+      <RouterLink class="button" to="/products">原創商品</RouterLink>
+    </div>
   </section>
 </template>

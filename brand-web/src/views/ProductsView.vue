@@ -1,14 +1,37 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
+import { computed } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
+import ProductCard from '../components/product/ProductCard.vue'
+import { productCategories, visibleProducts } from '../data/products'
+
+const route = useRoute()
+// 篩選狀態存於 query string（?category=提袋），可分享、可上一頁
+const active = computed(() => {
+  const c = route.query.category
+  return typeof c === 'string' && productCategories.includes(c) ? c : ''
+})
+const shown = computed(() => (active.value ? visibleProducts.filter((p) => p.category === active.value) : visibleProducts))
 </script>
 
 <template>
   <section class="page">
     <p class="eyebrow">Products</p>
     <h1>商品一覽</h1>
-    <p class="lead">商品資料與卡片元件會在下一階段加入；目前可先確認動態商品路由正常。</p>
-    <div class="actions">
-      <RouterLink class="button button-primary" to="/products/sample-product">查看範例商品路由</RouterLink>
+    <p class="lead">鼠泥寶寶的原創商品涵蓋多種日常小物與周邊。</p>
+    <nav class="filter-chips" aria-label="商品分類">
+      <RouterLink class="chip-link" :class="{ active: !active }" :aria-current="!active ? 'true' : undefined" :to="{ path: '/products' }">全部</RouterLink>
+      <RouterLink
+        v-for="c in productCategories"
+        :key="c"
+        class="chip-link"
+        :class="{ active: active === c }"
+        :aria-current="active === c ? 'true' : undefined"
+        :to="{ path: '/products', query: { category: c } }"
+      >{{ c }}</RouterLink>
+    </nav>
+    <p class="muted small" aria-live="polite">共 {{ shown.length }} 項商品</p>
+    <div class="product-grid">
+      <ProductCard v-for="p in shown" :key="p.slug" :product="p" />
     </div>
   </section>
 </template>
